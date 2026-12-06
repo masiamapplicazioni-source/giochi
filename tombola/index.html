@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>La Tombola della Sicurezza</title>
+<meta name="description" content="La tombola delle feste, con la Smorfia della sicurezza. Ambo, terno… e tombola!">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Masiam · Giochi della sicurezza">
+<meta property="og:title" content="La Tombola della Sicurezza · Gioco della sicurezza">
+<meta property="og:description" content="La tombola delle feste, con la Smorfia della sicurezza. Ambo, terno… e tombola!">
+<meta property="og:url" content="https://masiamapplicazioni-source.github.io/giochi/tombola/">
+<meta property="og:image" content="https://masiamapplicazioni-source.github.io/giochi/tombola/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#d7263d;--gold:#f5b400;--cream:#fffdf8;--ink:#1d2433;--green:#1f9d63;--mut:#6b7a90;--line:#dbe5f0}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%}
+body{font-family:"Schibsted Grotesk",system-ui,sans-serif;color:var(--ink);background:radial-gradient(900px 600px at 50% -10%,#ffffff 0,transparent 60%),linear-gradient(180deg,#f7fafd 0%,#e9f1f9 60%,#dde8f4 100%);background-attachment:fixed;min-height:100%;overflow-x:hidden}
+[hidden]{display:none!important}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.drift{position:fixed;left:0;right:0;bottom:-2px;height:90px;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--mut)}
+.brand i{width:22px;height:22px;border-radius:6px;background:#00855a;display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900}
+.ibtn{background:#fff;border:1px solid var(--line);color:var(--ink);border-radius:12px;padding:8px 10px;font:inherit;font-weight:700;cursor:pointer}
+h1{font-size:34px;line-height:1;margin:6px 0 4px;font-weight:900;letter-spacing:-.02em}
+h1 span{color:var(--red)}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.card{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:20px;padding:16px;backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(40,70,110,.12)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:15px 20px;font:inherit;font-weight:800;font-size:18px;cursor:pointer;color:#1d1a16;background:linear-gradient(180deg,#ffd75e,#f5b400);box-shadow:0 6px 0 #a87a00,0 10px 24px rgba(0,0,0,.3);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 3px 0 #a87a00}
+.btn.red{color:#fff;background:linear-gradient(180deg,#ef3b52,#c11d33);box-shadow:0 6px 0 #7d0f20,0 10px 24px rgba(0,0,0,.3)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.btn.small{font-size:15px;padding:10px 14px;border-radius:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* intro */
+.rules{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:10px}
+.rules li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.rules b{color:var(--red)}
+.rivals{display:flex;gap:8px;margin:8px 0 16px}
+.rv{flex:1;background:#f1f6fb;border:1px solid var(--line);border-radius:14px;padding:10px 8px;text-align:center;font-size:12.5px;color:var(--mut)}
+.rv .av{font-size:28px;display:block;margin-bottom:4px}
+.rv b{color:var(--ink);display:block;font-size:13.5px}
+/* game */
+.top{display:flex;gap:12px;align-items:stretch;margin-bottom:12px}
+.ballbox{flex:0 0 120px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(40,70,110,.12);border-radius:20px;padding:10px}
+.ball{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#ffe7a3 25%,#f5b400 70%,#b88400 100%);display:grid;place-items:center;color:var(--ink);font-weight:900;font-size:42px;box-shadow:0 10px 20px rgba(0,0,0,.35),inset -6px -8px 14px rgba(0,0,0,.18)}
+.ball.spin{animation:spin .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes spin{0%{transform:scale(.2) rotate(-200deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.cnt{margin-top:8px;font-size:12px;color:var(--mut);font-weight:700}
+.smorfia{flex:1;background:#fff;border:1px solid var(--line);box-shadow:0 8px 22px rgba(40,70,110,.12);color:var(--ink);border-radius:20px;padding:14px 16px;position:relative;display:flex;flex-direction:column;justify-content:center;min-height:132px}
+.smorfia .lab{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--red);text-transform:uppercase}
+.smorfia .txt{font-size:20px;font-weight:800;line-height:1.2;margin-top:4px}
+.smorfia .tip{font-size:13.5px;color:#5b5348;margin-top:6px;line-height:1.3}
+.smorfia.pop{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:scale(1)}}
+.ctrls{display:flex;gap:8px;align-items:center;margin:10px 0 12px}
+.ctrls .btn{flex:1}
+.speed{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px}
+.speed button{border:0;background:transparent;color:var(--mut);font:inherit;font-weight:800;padding:8px 10px;border-radius:9px;cursor:pointer}
+.speed button.on{background:var(--ink);color:#fff}
+.prizes{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
+.pz{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(40,70,110,.08);padding:8px 4px;text-align:center;font-size:11.5px;font-weight:800;color:var(--mut);border:1px solid transparent;transition:.3s}
+.pz .w{display:block;font-size:18px;margin-top:2px;min-height:22px}
+.pz.me{background:#fff4cf;border-color:var(--gold);color:#9a6b00}
+.pz.cpu{background:#ffe8eb;border-color:rgba(215,38,61,.45);color:#b51c31}
+/* cartella */
+.cartella{background:var(--cream);border:2px solid #f0d9a8;border-radius:16px;padding:10px;box-shadow:0 12px 30px rgba(40,70,110,.18);position:relative}
+.cartella .ct{display:flex;justify-content:space-between;align-items:center;color:var(--red);font-weight:900;font-size:13px;letter-spacing:.08em;margin:0 4px 8px}
+.cartella .ct small{color:#7a6f60;letter-spacing:0;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(9,1fr);gap:4px}
+.cell{aspect-ratio:1/1.05;border-radius:8px;display:grid;place-items:center;font-weight:900;font-size:clamp(15px,4.6vw,22px);color:var(--ink);background:#fff;border:2px solid #eadfc8;position:relative;user-select:none}
+.cell.empty{background:repeating-linear-gradient(45deg,#f1e6cf 0 6px,#ecdfc4 6px 12px);border-color:transparent}
+.cell.num{cursor:pointer}
+.cell.called:not(.marked){animation:glow 1.2s infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(245,180,0,0)}50%{box-shadow:0 0 0 4px rgba(245,180,0,.95)}}
+.cell.marked{color:#fff;background:radial-gradient(circle at 35% 30%,#ff6b7d,#d7263d 60%,#9c1226);border-color:#9c1226;animation:bean .3s}
+@keyframes bean{0%{transform:scale(1.25)}100%{transform:scale(1)}}
+.cell.wrong{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.hint{font-size:12.5px;color:var(--mut);text-align:center;margin:8px 0 0}
+/* rivals live */
+.rlive{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}
+.rl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px;font-size:12px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.rl .av{font-size:22px}
+.rl b{color:var(--ink);display:block;font-size:12.5px}
+.bar{height:6px;border-radius:4px;background:#e6edf5;margin-top:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);width:0;transition:width .4s}
+/* tabellone */
+details{margin-top:12px}
+summary{cursor:pointer;color:var(--mut);font-weight:800;font-size:14px;list-style:none}
+summary::before{content:"▸ ";}
+details[open] summary::before{content:"▾ "}
+.tab{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin-top:8px}
+.tab span{font-size:11px;font-weight:800;text-align:center;padding:5px 0;border-radius:6px;background:#fff;border:1px solid var(--line);color:#b3c0d0}
+.tab span.on{background:var(--red);border-color:var(--red);color:#fff}
+/* toast */
+.toast{position:fixed;left:50%;top:18%;transform:translate(-50%,-20px) scale(.9);opacity:0;z-index:20;background:linear-gradient(180deg,#ffd75e,#f5b400);color:var(--ink);padding:16px 26px;border-radius:20px;font-weight:900;font-size:30px;box-shadow:0 20px 50px rgba(0,0,0,.45);text-align:center;transition:.3s;pointer-events:none;max-width:90vw}
+.toast small{display:block;font-size:14px;font-weight:700;margin-top:2px}
+.toast.show{opacity:1;transform:translate(-50%,0) scale(1)}
+.toast.cpu{background:linear-gradient(180deg,#ef3b52,#c11d33);color:#fff}
+/* end */
+.end h2{font-size:32px;margin:4px 0 6px;font-weight:900}
+.end .big{font-size:56px;text-align:center}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+td{padding:8px 6px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-weight:800}
+.score{font-size:44px;font-weight:900;color:var(--red);text-align:center;margin:8px 0}
+.msg{background:#f1f6fb;border:1px solid var(--line);border-radius:14px;padding:12px;font-size:14.5px;line-height:1.4;color:var(--ink);margin:10px 0}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:30}
+.foot{text-align:center;color:var(--mut);font-size:12px;margin-top:18px}
+</style></head><body>
+<svg class="drift" viewBox="0 0 400 90" preserveAspectRatio="none"><path d="M0 50 Q50 20 110 45 T230 40 T330 30 T400 45 V90 H0Z" fill="#fff"/><path d="M0 70 Q80 45 160 66 T320 60 T400 64 V90 H0Z" fill="#eef4fa"/></svg><canvas class="snow" id="snow"></canvas><canvas id="conf"></canvas>
+<div class="wrap">
+<header><div class="brand"><i>+</i>Sicurezza sul lavoro</div><button class="ibtn" id="mute" aria-label="Audio">🔊</button></header>
+
+<!-- INTRO -->
+<section id="intro">
+ <h1>La Tombola<br>della <span>Sicurezza</span> 🎄</h1>
+ <p class="sub">La tombola delle feste, ma ogni numero ha il suo significato di sicurezza: è la nostra Smorfia.</p>
+ <div class="card">
+  <ul class="rules">
+   <li>🎟️ <span>Ricevi la tua <b>cartella</b>: 15 numeri tutti tuoi.</span></li>
+   <li>🎱 <span>Si estraggono i numeri. <b>Tocca tu</b> quelli che hai sulla cartella per segnarli.</span></li>
+   <li>⚡ <span>Sii veloce: ambo, terno, quaterna, cinquina e tombola vanno a <b>chi li fa per primo</b>.</span></li>
+  </ul>
+  <div style="font-size:13px;font-weight:800;color:var(--mut)">GIOCHI CONTRO</div>
+  <div class="rivals">
+   <div class="rv"><span class="av">🦺</span><b>Il Preposto</b>sempre attento</div>
+   <div class="rv"><span class="av">📋</span><b>La RSPP</b>non le sfugge niente</div>
+   <div class="rv"><span class="av">🔧</span><b>Zio Mimmo</b>della manutenzione</div>
+  </div>
+  <div class="row"><button class="btn" id="start" style="flex:1">Prendi la cartella 🎟️</button></div>
+ </div>
+ <p class="foot">Un gioco di sicurezza sul lavoro · buone feste!</p>
+</section>
+
+<!-- GAME -->
+<section id="game" hidden>
+ <div class="top">
+  <div class="ballbox"><div class="ball" id="ball">?</div><div class="cnt" id="cnt">0 / 90</div></div>
+  <div class="smorfia" id="smorfia"><div class="lab" id="slab">La Smorfia della sicurezza</div><div class="txt" id="stxt">Premi «Estrai» per iniziare</div><div class="tip" id="stip">Ogni numero ha il suo significato.</div></div>
+ </div>
+ <div class="ctrls">
+  <button class="btn red" id="draw">🎱 Estrai</button>
+  <div class="speed" id="speed" title="Estrazione automatica"><button data-s="0" class="on">Manuale</button><button data-s="4500">Auto</button><button data-s="2600">Veloce</button></div>
+ </div>
+ <div class="prizes" id="prizes"></div>
+ <div class="cartella"><div class="ct">LA TUA CARTELLA <small id="mk">0/15 segnati</small></div><div class="grid" id="grid"></div></div>
+ <p class="hint" id="hint">Il numero che hai lampeggia: toccalo per metterci il fagiolo 🫘</p>
+ <div class="rlive" id="rlive"></div>
+ <details><summary>Tabellone dei numeri usciti</summary><div class="tab" id="tab"></div></details>
+</section>
+
+<!-- END -->
+<section id="end" hidden class="end">
+ <div class="card">
+  <div class="big" id="ebig">🎉</div>
+  <h2 id="etitle">Tombola!</h2>
+  <p class="sub" id="esub"></p>
+  <div class="score" id="escore"></div>
+  <table id="etab"></table>
+  <div class="msg" id="emsg"></div>
+  <div class="row"><button class="btn" id="again" style="flex:1">Gioca ancora 🎟️</button><button class="btn ghost small" id="copy">📋 Copia risultato</button></div>
+ </div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SM={1:["Il primo giorno","Tutto è nuovo: chiedere non è mai una domanda stupida."],2:["Le due mani","Lontane dagli organi in movimento, sempre."],3:["Il triangolo","Fermo in strada? Prima il gilet, poi il triangolo."],4:["Le quattro ruote del muletto","Le forche si portano basse, anche a vuoto."],5:["Il guanto","Quello giusto per il lavoro giusto."],6:["Il cartello di divieto","Rotondo e rosso: non è un suggerimento."],7:["L'estintore","Visibile, libero e controllato ogni sei mesi."],8:["L'uscita di emergenza","Sempre libera. Non «quasi»."],9:["La cassetta di primo soccorso","Sai dov'è? Prima che serva."],10:["Il dieci in condotta","Quello di chi rispetta le regole anche quando nessuno guarda."],11:["Le due gambe della scala","Ben appoggiate, mai su un piano traballante."],12:["I dodici mesi di sicurezza","Non solo a gennaio: tutto l'anno."],13:["Il venerdì 13","La sicurezza non va a fortuna."],14:["L'imbracatura","Agganciata, non solo indossata."],15:["L'art. 15","Le misure generali di tutela: la base di tutto."],16:["Il carrello in retromarcia","Il segnalatore acustico serve: non spegnerlo."],17:["L'art. 17","La valutazione dei rischi: il datore non la può delegare."],18:["L'art. 18","Gli obblighi del datore di lavoro."],19:["L'art. 19","Il preposto: vigila, segnala e, se serve, ferma."],20:["L'art. 20","Anche il lavoratore ha i suoi obblighi."],21:["Il cavo a terra","Il classico inciampo: va raccolto."],22:["Quello del «faccio prima così»","Prima, sì. Meglio, no."],23:["La pausa caffè","Fa parte del lavoro: la stanchezza è un rischio."],24:["La vigilia","Anche sotto le feste la fretta non è una procedura."],25:["Il Natale","Babbo Natale quest'anno è in regola con i DPI."],26:["L'art. 26","Ditte esterne: il coordinamento si fa prima."],27:["La busta paga","Anche la sicurezza è un investimento."],28:["L'art. 28","Il DVR: un documento vivo, non un faldone."],29:["Il quasi incidente","Segnalato oggi, evitato domani."],30:["I trenta all'ora","Nel piazzale si va piano."],31:["San Silvestro","Brindate con la testa."],32:["Il casco in testa","Non appeso alla cintura."],33:["Le ore di formazione","Servono davvero, se fatte bene."],34:["La testa","Il DPI più importante: va accesa."],35:["L'uccellino","Il segnale d'allarme: va ascoltato, non zittito."],36:["L'art. 36","Informazione: tutti devono sapere."],37:["L'art. 37","Formazione: sufficiente e adeguata."],38:["Le mazzate","Martello giusto, occhiali sempre."],39:["La corda","Tirata solo su ancoraggi certificati."],40:["La noia","La routine abbassa l'attenzione: occhio."],41:["L'art. 41","La visita medica: si fa, non si rimanda."],42:["Il caffè","Ma non sul quadro elettrico."],43:["L'art. 43","La gestione delle emergenze."],44:["Il carcere","Le sanzioni esistono. Meglio non scoprirle."],45:["L'art. 45","Il primo soccorso: addetti formati e pronti."],46:["L'art. 46","La prevenzione incendi."],47:["L'art. 47","L'RLS: la voce dei lavoratori."],48:["Il lucchetto","Uno per ogni persona che lavora sulla macchina."],49:["Il pezzo di carne","Le mani nella macchina non si mettono."],50:["Il pane","Si mangia in mensa, non in reparto."],51:["Il giardino","Il verde aziendale: anche il decespugliatore vuole i DPI."],52:["La mamma","Ti ha detto «stai attento». Aveva ragione."],53:["Il vecchio","L'esperienza conta, ma non sostituisce la procedura."],54:["Il cappello","Anche contro il sole: lo stress termico è un rischio."],55:["La musica","Ma non con le cuffie in reparto."],56:["La caduta","Si previene in alto e a terra."],57:["Il gobbo","Schiena dritta: si solleva con le gambe."],58:["Il regalo","Il DPI nuovo è il regalo più utile."],59:["I peli","Barba lunga e maschera FFP: non vanno d'accordo."],60:["Il lamento","Una segnalazione vale più di cento lamentele."],61:["Il cacciatore","Di rischi: guarda, trova, segnala."],62:["Il morso del cane","Le protezioni sulle cinghie non si tolgono."],63:["La sposa","La sicurezza è un matrimonio: per sempre."],64:["L'art. 64","Luoghi di lavoro: in ordine e puliti."],65:["Il pianto","Quello del manutentore senza ricambi."],66:["Le due zitelle","Due persone per i lavori in spazi confinati, mai da soli."],67:["La chitarra","Le vibrazioni: anche loro vanno valutate."],68:["La zuppa","Il pavimento bagnato: cartello e via subito."],69:["Il sottosopra","Il carico ribaltato: imbragalo bene."],70:["L'art. 70","Attrezzature conformi ai requisiti."],71:["L'art. 71","Manutenzione e controlli: se non è scritto, non è fatto."],72:["La meraviglia","Quella di chi vede un reparto in ordine."],73:["L'ospedale","Il posto dove nessuno vuole finire per lavoro."],74:["L'art. 74","Cos'è un DPI: ora lo sai."],75:["L'art. 75","I DPI si usano quando il rischio resta."],76:["La fiamma","Lavori a caldo? Prima il permesso."],77:["Le scarpe antinfortunistiche","Puntale e suola: i piedi ringraziano."],78:["La bella figliola","La segnaletica pulita e ben visibile."],79:["Il ladro","Di tempo: la fretta."],80:["L'art. 80","Il rischio elettrico: si toglie tensione."],81:["Il Testo Unico","D.Lgs. 81/08: il nostro libro delle feste."],82:["La tavola imbandita","Ma senza alcol prima del turno."],83:["Il maltempo","Vento forte? Gru e piattaforme a terra."],84:["La chiesa","Il silenzio della pausa: ricarica l'attenzione."],85:["Le anime del purgatorio","I DPI dimenticati nell'armadietto."],86:["La bottega","Il magazzino: scaffali ancorati e portate esposte."],87:["I pidocchi","Le piccole cose: sono quelle che fanno male."],88:["Le palle del nonno","Le sfere del cuscinetto: si cambiano prima di rompersi."],89:["La donna anziana","La nonna diceva: «prima di fare, pensa»."],90:["La paura","Passa con la formazione."]};
+const RIVALS=[{n:"Il Preposto",a:"🦺"},{n:"La RSPP",a:"📋"},{n:"Zio Mimmo",a:"🔧"}];
+const PRIZES=[{k:2,n:"Ambo",p:1},{k:3,n:"Terno",p:2},{k:4,n:"Quaterna",p:3},{k:5,n:"Cinquina",p:5},{k:15,n:"Tombola",p:10}];
+const $=s=>document.querySelector(s);
+let S;
+
+function makeCard(){
+ for(let tries=0;tries<500;tries++){
+  const cnt=Array(9).fill(1);let extra=6;
+  while(extra>0){const c=Math.floor(Math.random()*9);if(cnt[c]<3){cnt[c]++;extra--}}
+  const rows=[0,0,0];const layout=Array.from({length:3},()=>Array(9).fill(0));let ok=true;
+  const order=[...Array(9).keys()].sort((a,b)=>cnt[b]-cnt[a]);
+  for(const c of order){
+   const avail=[0,1,2].filter(r=>rows[r]<5).sort(()=>Math.random()-.5).sort((a,b)=>rows[a]-rows[b]);
+   if(avail.length<cnt[c]){ok=false;break}
+   for(let i=0;i<cnt[c];i++){layout[avail[i]][c]=1;rows[avail[i]]++}
+  }
+  if(!ok||rows.some(r=>r!==5))continue;
+  const card=Array.from({length:3},()=>Array(9).fill(null));
+  for(let c=0;c<9;c++){
+   const lo=c===0?1:c*10,hi=c===8?90:c*10+9;const pool=[];for(let n=lo;n<=hi;n++)pool.push(n);
+   pool.sort(()=>Math.random()-.5);const k=layout.reduce((s,r)=>s+r[c],0);const picks=pool.slice(0,k).sort((a,b)=>a-b);
+   let j=0;for(let r=0;r<3;r++)if(layout[r][c])card[r][c]=picks[j++];
+  }
+  return card;
+ }
+}
+const rowsOf=card=>card.map(r=>r.filter(n=>n!==null));
+
+function newGame(){
+ const bag=[];for(let i=1;i<=90;i++)bag.push(i);for(let i=bag.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[bag[i],bag[j]]=[bag[j],bag[i]]}
+ S={bag,called:[],me:{card:makeCard(),marked:new Set()},cpu:RIVALS.map(r=>({...r,card:makeCard(),marked:new Set()})),won:{},myPts:0,myPrizes:[],timer:null,speed:S?S.speed:0,over:false,wrong:0};
+ buildGrid();buildPrizes();buildRivals();buildTab();
+ $('#ball').textContent='?';$('#cnt').textContent='0 / 90';
+ $('#slab').textContent='La Smorfia della sicurezza';$('#stxt').textContent='Premi «Estrai» per iniziare';$('#stip').textContent='Ogni numero ha il suo significato.';
+ updateMk();setSpeed(S.speed);
+}
+function buildGrid(){
+ const g=$('#grid');g.innerHTML='';
+ S.me.card.forEach((row,r)=>row.forEach((n,c)=>{
+  const d=document.createElement('div');d.className='cell '+(n===null?'empty':'num');
+  if(n!==null){d.textContent=n;d.dataset.n=n;d.onclick=()=>tapCell(d,n)}
+  g.appendChild(d);
+ }));
+}
+function buildPrizes(){$('#prizes').innerHTML=PRIZES.map((p,i)=>`<div class="pz" id="pz${i}">${p.n}<span class="w">—</span></div>`).join('')}
+function buildRivals(){$('#rlive').innerHTML=S.cpu.map((r,i)=>`<div class="rl"><span class="av">${r.a}</span><div style="flex:1"><b>${r.n}</b><span id="rc${i}">0/15</span><div class="bar"><i id="rb${i}"></i></div></div></div>`).join('')}
+function buildTab(){let h='';for(let i=1;i<=90;i++)h+=`<span id="t${i}">${i}</span>`;$('#tab').innerHTML=h}
+function updateMk(){$('#mk').textContent=S.me.marked.size+'/15 segnati'}
+
+function draw(){
+ if(S.over||!S.bag.length)return;
+ const n=S.bag.pop();S.called.push(n);
+ const b=$('#ball');b.classList.remove('spin');void b.offsetWidth;b.textContent=n;b.classList.add('spin');
+ $('#cnt').textContent=S.called.length+' / 90';
+ const sm=SM[n];const box=$('#smorfia');box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop');
+ $('#slab').textContent='Numero '+n;$('#stxt').textContent=sm[0];$('#stip').textContent=sm[1];
+ $('#t'+n).classList.add('on');
+ const cell=document.querySelector(`.cell[data-n="${n}"]`);if(cell)cell.classList.add('called');
+ beep(520+n*4,.09);
+ // CPU checks after a short delay (they are quick but not instant)
+ setTimeout(()=>cpuCheck(),1400+Math.random()*1200);
+}
+function lineCounts(card,isCalled){return rowsOf(card).map(r=>r.filter(isCalled).length)}
+function bestKey(counts){return Math.max(...counts)}
+function nextPrizeIndex(){return PRIZES.findIndex((p,i)=>!S.won[i])}
+function cpuCheck(){
+ if(S.over)return;
+ // each rival marks the numbers it has, but not always at once (they get distracted too)
+ S.cpu.forEach((r,i)=>{
+  const mine=r.card.flat();
+  S.called.forEach(n=>{if(mine.includes(n)&&!r.marked.has(n)&&Math.random()<0.5)r.marked.add(n)});
+  $('#rc'+i).textContent=r.marked.size+'/15';$('#rb'+i).style.width=(r.marked.size/15*100)+'%';
+ });
+ for(;;){
+  const pi=nextPrizeIndex();if(pi<0)return;const P=PRIZES[pi];
+  const who=S.cpu.find(r=>{const counts=lineCounts(r.card,n=>r.marked.has(n));return P.k===15?r.marked.size===15:bestKey(counts)>=P.k});
+  if(!who)return;
+  award(pi,who);if(S.over)return;
+ }
+}
+function myCheck(){
+ for(;;){
+  const pi=nextPrizeIndex();if(pi<0)return;const P=PRIZES[pi];
+  const counts=lineCounts(S.me.card,n=>S.me.marked.has(n));
+  const ok=P.k===15?S.me.marked.size===15:bestKey(counts)>=P.k;
+  if(!ok)return;award(pi,null);if(S.over)return;
+ }
+}
+function award(pi,who){
+ S.won[pi]=who?who.n:'Tu';const el=$('#pz'+pi);const P=PRIZES[pi];
+ el.classList.add(who?'cpu':'me');el.querySelector('.w').textContent=who?who.a:'⭐';
+ if(!who){S.myPts+=P.p;S.myPrizes.push(P.n);toast(P.n+'!','+'+P.p+' punti',false);fanfare();if(P.k===15)confetti(220);else confetti(60)}
+ else{toast(who.a+' '+P.n,who.n+' è stato più veloce',true);beep(220,.18)}
+ if(P.k===15){S.over=true;clearInterval(S.timer);setTimeout(endGame,1600)}
+}
+function tapCell(d,n){
+ if(S.over)return;
+ if(!S.called.includes(n)){d.classList.remove('wrong');void d.offsetWidth;d.classList.add('wrong');S.wrong++;beep(160,.12);return}
+ if(S.me.marked.has(n))return;
+ S.me.marked.add(n);d.classList.add('marked');d.classList.remove('called');beep(880,.05);updateMk();myCheck();
+}
+function setSpeed(s){
+ S.speed=+s;document.querySelectorAll('#speed button').forEach(b=>b.classList.toggle('on',+b.dataset.s===S.speed));
+ clearInterval(S.timer);if(S.speed>0&&!S.over)S.timer=setInterval(draw,S.speed);
+}
+function endGame(){
+ const iWon=S.won[4]==='Tu';
+ $('#game').hidden=true;$('#end').hidden=false;window.scrollTo(0,0);
+ $('#ebig').textContent=iWon?'🎉':'🎄';
+ $('#etitle').textContent=iWon?'TOMBOLA! Hai vinto tu!':'Tombola di '+S.won[4];
+ $('#esub').textContent=iWon?`Alla ${S.called.length}ª estrazione. Bravo, attento e veloce!`:`Alla ${S.called.length}ª estrazione. La prossima è tua.`;
+ $('#escore').textContent=S.myPts+' punti';
+ $('#etab').innerHTML=PRIZES.map((p,i)=>`<tr><td>${p.n}</td><td>${S.won[i]==='Tu'?'⭐ Tu':(S.won[i]||'—')}</td></tr>`).join('')+`<tr><td>Numeri segnati</td><td>${S.me.marked.size}/15</td></tr>`;
+ const missed=S.called.filter(n=>S.me.card.flat().includes(n)&&!S.me.marked.has(n)).length;
+ $('#emsg').innerHTML=(iWon?'In reparto è uguale: chi è attento vede per primo. ':'')+(missed?`Ti sono sfuggiti <b>${missed}</b> numeri usciti: in reparto, un segnale che non vedi è un rischio che resta. `:'Non ti è sfuggito nessun numero: occhio da preposto! ')+'Buone feste e un sereno 2027 🎆';
+ if(iWon)confetti(300);
+}
+function resultText(){return `Alla Tombola della Sicurezza ho fatto ${S.myPts} punti${S.won[4]==='Tu'?' e TOMBOLA alla '+S.called.length+'ª estrazione':''}! 🎄🎱 Chi mi batte?`}
+/* toast */
+let tt;function toast(t,s,cpu){const e=$('#toast');e.innerHTML=t+(s?`<small>${s}</small>`:'');e.classList.toggle('cpu',!!cpu);e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),1500)}
+/* audio */
+let AC,muted=false;function beep(f,d){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
+function fanfare(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*110))}
+$('#mute').onclick=()=>{muted=!muted;$('#mute').textContent=muted?'🔇':'🔊'};
+/* confetti */
+const cv=$('#conf'),cx=cv.getContext('2d');let parts=[];function sizeC(){cv.width=innerWidth;cv.height=innerHeight;sn.width=innerWidth;sn.height=innerHeight}
+function confetti(n){for(let i=0;i<n;i++)parts.push({x:innerWidth/2+(Math.random()-.5)*200,y:innerHeight*.3,vx:(Math.random()-.5)*12,vy:-Math.random()*12-4,c:['#ffc93c','#d7263d','#1f9d63','#fff'][i%4],r:Math.random()*6+3,l:120});if(parts.length===n)loop()}
+function loop(){cx.clearRect(0,0,cv.width,cv.height);parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.35;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r,p.r*.6)});parts=parts.filter(p=>p.l>0&&p.y<cv.height+20);if(parts.length)requestAnimationFrame(loop);else cx.clearRect(0,0,cv.width,cv.height)}
+/* snow */
+const sn=$('#snow'),sx=sn.getContext('2d');
+const flakes=Array.from({length:140},()=>mk(true));
+function mk(any){const big=Math.random()<.12;return{x:Math.random()*innerWidth,y:any?Math.random()*innerHeight:-10,r:big?Math.random()*5+5:Math.random()*2.6+1.2,v:big?Math.random()*.6+.5:Math.random()*.9+.4,w:Math.random()*6.28,big}}
+function flake(f){sx.save();sx.translate(f.x,f.y);sx.rotate(f.w);sx.strokeStyle='rgba(150,180,215,.9)';sx.lineWidth=1.4;sx.lineCap='round';
+ for(let k=0;k<6;k++){sx.rotate(Math.PI/3);sx.beginPath();sx.moveTo(0,0);sx.lineTo(0,f.r);sx.moveTo(0,f.r*.55);sx.lineTo(f.r*.28,f.r*.8);sx.moveTo(0,f.r*.55);sx.lineTo(-f.r*.28,f.r*.8);sx.stroke()}sx.restore()}
+function snow(){sx.clearRect(0,0,sn.width,sn.height);
+ flakes.forEach((f,i)=>{f.y+=f.v;f.x+=Math.sin((f.y+i*20)/50)*.45;f.w+=.004;if(f.y>sn.height+10){flakes[i]=mk(false);return}
+  if(f.big)flake(f);else{sx.beginPath();sx.arc(f.x,f.y,f.r,0,7);sx.fillStyle='#fff';sx.shadowColor='rgba(120,150,190,.55)';sx.shadowBlur=3;sx.fill();sx.shadowBlur=0}});
+ requestAnimationFrame(snow)}
+addEventListener('resize',sizeC);sizeC();snow();
+/* wiring */
+$('#start').onclick=()=>{newGame();$('#intro').hidden=true;$('#game').hidden=false;beep(660,.1)};
+$('#draw').onclick=draw;
+document.querySelectorAll('#speed button').forEach(b=>b.onclick=()=>setSpeed(b.dataset.s));
+$('#again').onclick=()=>{newGame();$('#end').hidden=true;$('#game').hidden=false};
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(resultText());toast('Copiato!','Incollalo nei commenti 👇')}catch(e){prompt('Copia il risultato:',resultText())}};
+</script>
+</body></html>

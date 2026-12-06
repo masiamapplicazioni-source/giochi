@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Caccia al rischio · Masiam</title>
+<meta name="description" content="3 reparti, 15 pericoli nascosti. Quanti ne vedi davvero? Si gioca dal telefono in 3 minuti.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Masiam · Giochi della sicurezza">
+<meta property="og:title" content="Caccia al rischio · Gioco della sicurezza">
+<meta property="og:description" content="3 reparti, 15 pericoli nascosti. Quanti ne vedi davvero? Si gioca dal telefono in 3 minuti.">
+<meta property="og:url" content="https://masiamapplicazioni-source.github.io/giochi/caccia-al-rischio/">
+<meta property="og:image" content="https://masiamapplicazioni-source.github.io/giochi/caccia-al-rischio/anteprima.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#1f2b3a;--bg:#f6f2ea;--acc:#ffb400;--ok:#22a06b;--bad:#e5484d;--mut:#5b6673}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#16202c;color:var(--ink);display:flex;justify-content:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#app{width:100%;max-width:480px;height:100vh;height:100dvh;background:var(--bg);position:relative;overflow:hidden}
+.screen{display:none;position:absolute;inset:0;flex-direction:column}
+.screen.active{display:flex}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--ink);color:#fff;font:inherit;font-weight:800;font-size:17px;padding:15px 22px;cursor:pointer;width:100%}
+.btn:active{transform:translateY(1px)}
+.btn.y{background:var(--acc);color:var(--ink)}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink)}
+
+/* START */
+#start{background:radial-gradient(circle at 80% 10%,#ffe7a3 0,#f6f2ea 45%);padding:34px 26px 26px;overflow:auto}
+.kick{font-size:13px;letter-spacing:3px;font-weight:800;color:#8a6a00}
+#start h1{font-size:44px;line-height:1;font-weight:900;letter-spacing:-1px;margin:10px 0 12px}
+#start h1 span{color:#d08c00}
+.lead{font-size:17px;line-height:1.45;color:#3b4652}
+.hero{margin:18px auto 6px;width:100%;max-width:300px}
+.rules{list-style:none;margin:16px 0 22px;display:grid;gap:10px}
+.rules li{background:#fff;border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.35;display:flex;gap:12px;align-items:center;box-shadow:0 2px 0 rgba(31,43,58,.08)}
+.rules li b{font-size:22px;width:30px;text-align:center;flex:0 0 30px}
+.best0{margin-top:12px;text-align:center;font-size:14px;color:var(--mut)}
+.brand{margin-top:auto;padding-top:18px;text-align:center;font-size:11px;letter-spacing:1.5px;color:#8b96a3;font-weight:700}
+
+/* GAME */
+#game{background:#e9eef2}
+.hud{background:var(--ink);color:#fff;padding:10px 14px 9px;flex:0 0 auto}
+.hud .row{display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:15px}
+.hud .row.s{font-size:13px;font-weight:700;color:#c9d3de;margin-top:6px}
+.bar{height:9px;border-radius:9px;background:#3a4859;margin-top:8px;overflow:hidden}
+#barFill{height:100%;width:100%;background:var(--acc);border-radius:9px;transition:background .3s}
+#barFill.mid{background:#ff8a00}#barFill.low{background:var(--bad)}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.stage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center;padding:6px}
+#scene{width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+#foot{flex:0 0 auto;padding:10px 12px 12px;background:#fff;border-top:1px solid #dde3e8;min-height:84px}
+.toast{border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35;display:flex;flex-direction:column;gap:2px}
+.toast b{font-size:15px}
+.toast.hint{background:#f1f4f7}
+.toast.ok{background:#e3f6ec;border-left:5px solid var(--ok)}
+.toast.info{background:#fff6dd;border-left:5px solid var(--acc)}
+.toast.pop{animation:tpop .25s ease-out}
+@keyframes tpop{from{transform:translateY(6px);opacity:.3}to{transform:none;opacity:1}}
+.panel{display:flex;flex-direction:column;gap:8px}
+.ptitle{font-size:20px;font-weight:900}
+.ptext{font-size:15px;line-height:1.4;color:#3b4652}
+
+/* svg fx */
+.o{stroke:#1f2b3a;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.o2{stroke:#1f2b3a;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.mk{transform-box:fill-box;transform-origin:center;animation:mpop .35s ease-out}
+@keyframes mpop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.ko circle{animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.6}}
+.lbl{font:800 15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#fff}
+.lblbg{fill:#e5484d;stroke:#fff;stroke-width:2}
+.miss{animation:mfade .9s ease-out forwards}
+@keyframes mfade{to{opacity:0;transform:translateY(-14px)}}
+.minus{font:900 16px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;fill:#e5484d}
+
+/* END */
+#end{overflow:auto;padding:26px 20px 24px;background:radial-gradient(circle at 15% 0,#ffe7a3 0,#f6f2ea 40%)}
+.emoji{font-size:64px;line-height:1;text-align:center}
+#end .kick{text-align:center;margin-top:10px}
+#end h2{text-align:center;font-size:34px;font-weight:900;margin:6px 0 8px;letter-spacing:-.5px}
+#end .desc{text-align:center;font-size:16px;line-height:1.45;color:#3b4652;margin:0 4px}
+.stats{display:flex;gap:10px;margin:18px 0 8px}
+.stats div{flex:1;background:#fff;border-radius:14px;padding:12px;text-align:center;box-shadow:0 2px 0 rgba(31,43,58,.08)}
+.stats b{display:block;font-size:26px;font-weight:900}
+.stats span{font-size:13px;color:var(--mut)}
+.rec{text-align:center;font-size:14px;color:var(--mut);margin-bottom:14px}
+.btns{display:grid;gap:10px;margin-bottom:22px}
+.list h3{font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#8a6a00;margin:16px 0 8px}
+.it{background:#fff;border-radius:12px;padding:10px 12px;margin-bottom:8px;display:flex;gap:10px;font-size:14px;line-height:1.38}
+.it i{font-style:normal;font-weight:900;flex:0 0 24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;margin-top:1px}
+.it.y i{background:var(--ok)}.it.n i{background:var(--bad)}
+.it b{display:block;font-size:15px}
+.more{display:block;margin:18px auto 0;text-align:center;font-weight:800;color:#1f2b3a;background:#fff;border-radius:14px;padding:14px;text-decoration:none;box-shadow:0 2px 0 rgba(31,43,58,.08)}
+.moral{margin:20px 6px 6px;text-align:center;font-weight:800;font-size:17px;line-height:1.4}
+</style>
+</head>
+<body>
+<div id="app">
+
+<section id="start" class="screen active">
+  <div class="kick">MASIAM · GIOCO DEL LUNEDÌ</div>
+  <h1>CACCIA AL<br><span>RISCHIO</span></h1>
+  <p class="lead">Il pericolo più insidioso è quello a cui ti sei abituato. Quanti ne vedi davvero?</p>
+  <svg class="hero" viewBox="0 0 300 150" aria-hidden="true">
+    <rect x="18" y="30" width="190" height="104" rx="12" fill="#fff" stroke="#1f2b3a" stroke-width="3"/>
+    <rect x="34" y="96" width="70" height="22" rx="4" fill="#c99a5b" stroke="#1f2b3a" stroke-width="2"/>
+    <rect x="120" y="58" width="20" height="60" rx="8" fill="#e23b3b" stroke="#1f2b3a" stroke-width="2"/>
+    <path d="M40 120 C70 112 100 128 150 116 S 190 112 200 120" stroke="#ff8a00" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <circle cx="196" cy="74" r="44" fill="rgba(255,255,255,.55)" stroke="#1f2b3a" stroke-width="8"/>
+    <circle cx="196" cy="74" r="44" fill="none" stroke="#ffb400" stroke-width="3"/>
+    <path d="M228 106 L272 146" stroke="#1f2b3a" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="130" cy="88" r="26" fill="none" stroke="#22a06b" stroke-width="4"/>
+  </svg>
+  <ul class="rules">
+    <li><b>🏭</b><span><strong>3 reparti</strong>: officina, magazzino, produzione</span></li>
+    <li><b>⚠️</b><span><strong>5 pericoli nascosti</strong> in ogni reparto: toccali appena li vedi</span></li>
+    <li><b>⏱️</b><span><strong>40 secondi</strong> per reparto. Ogni tocco a vuoto costa <strong>3 secondi</strong></span></li>
+  </ul>
+  <button class="btn y" id="startBtn">Inizia la caccia</button>
+  <div class="best0" id="best0"></div>
+  <div class="brand">MASIAM · SICUREZZA SEMPLICE PER LE PMI</div>
+</section>
+
+<section id="game" class="screen">
+  <div class="hud" id="hud">
+    <div class="row"><span id="sceneLabel">Reparto 1/3 · Officina</span><span id="foundLabel">Trovati 0/5</span></div>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="row s"><span id="timeLabel">40 s</span><span id="scoreLabel">0 punti</span></div>
+  </div>
+  <div class="stage"><svg id="scene" viewBox="0 0 400 600" preserveAspectRatio="xMidYMid meet" aria-label="Scena del reparto"></svg></div>
+  <div id="foot"></div>
+</section>
+
+<section id="end" class="screen"></section>
+
+</div>
+<script>
+(function(){
+"use strict";
+var GAME_URL = "https://masiamapplicazioni-source.github.io/giochi/caccia-al-rischio/";
+var HUB_URL = "https://masiamapplicazioni-source.github.io/giochi/";
+var SCENE_TIME = 40, PENALTY = 3;
+var NS = "http://www.w3.org/2000/svg";
+function $(s){return document.querySelector(s);}
+function fmt(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".");}
+
+/* ---------- helpers for drawing ---------- */
+function rungs(x1a,y1a,x1b,y1b,x2a,y2a,x2b,y2b,n){
+  var s="";
+  for(var k=1;k<n;k++){var t=k/n;
+    var ax=x1a+(x1b-x1a)*t, ay=y1a+(y1b-y1a)*t, bx=x2a+(x2b-x2a)*t, by=y2a+(y2b-y2a)*t;
+    s+='<path d="M'+ax.toFixed(1)+' '+ay.toFixed(1)+'L'+bx.toFixed(1)+' '+by.toFixed(1)+'" stroke="#9aa3ab" stroke-width="5" stroke-linecap="round"/>';}
+  return s;
+}
+function gear(cx,cy,r,teeth,fill){
+  var p="";
+  for(var i=0;i<teeth*2;i++){
+    var a=Math.PI*i/teeth, rr=(i%2===0)?r+5:r;
+    var a2=Math.PI*(i+1)/teeth;
+    p+=(i===0?"M":"L")+(cx+rr*Math.cos(a)).toFixed(1)+" "+(cy+rr*Math.sin(a)).toFixed(1)+"L"+(cx+rr*Math.cos(a2)).toFixed(1)+" "+(cy+rr*Math.sin(a2)).toFixed(1);
+  }
+  return '<path d="'+p+'Z" fill="'+fill+'" class="o2"/><circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.35).toFixed(1)+'" fill="#2b3542"/>';
+}
+function breakers(){
+  var s="";
+  [58,82,106,128].forEach(function(y){[285,297,309,321].forEach(function(x){s+='<rect x="'+x+'" y="'+y+'" width="8" height="15" rx="1.5" fill="#e9edf1"/><rect x="'+(x+2)+'" y="'+(y+3)+'" width="4" height="5" fill="#1f2b3a"/>';});});
+  return s;
+}
+function pegdots(){
+  var s="";
+  for(var y=158;y<256;y+=14){for(var x=130;x<254;x+=14){s+='<circle cx="'+x+'" cy="'+y+'" r="1.8" fill="#b88f58"/>';}}
+  return s;
+}
+function jerry(x,y,lab){
+  var s='<rect x="'+(x+7)+'" y="'+(y-10)+'" width="11" height="12" rx="2" fill="#5d6b78" class="o2"/>'+
+  '<rect x="'+x+'" y="'+y+'" width="44" height="64" rx="7" fill="#dfe4e8" class="o"/>'+
+  '<rect x="'+(x+22)+'" y="'+(y+6)+'" width="16" height="9" rx="3" fill="#f6f8fa" class="o2"/>'+
+  '<path d="M'+(x+6)+' '+(y+56)+'h32" stroke="#c3cad1" stroke-width="3"/>';
+  if(lab){
+    s+='<rect x="'+(x+7)+'" y="'+(y+22)+'" width="30" height="28" rx="2" fill="#fff" class="o2"/>'+
+       '<rect x="'+(x+14)+'" y="'+(y+28)+'" width="16" height="16" transform="rotate(45 '+(x+22)+' '+(y+36)+')" fill="#fff" stroke="#e5484d" stroke-width="3"/>'+
+       '<path d="M'+(x+22)+' '+(y+31)+'v6" stroke="#1f2b3a" stroke-width="2.5" stroke-linecap="round"/><circle cx="'+(x+22)+'" cy="'+(y+40.5)+'" r="1.6" fill="#1f2b3a"/>';
+  }
+  return s;
+}
+function plug(x,y,c){return '<rect x="'+(x-5)+'" y="'+(y-9)+'" width="10" height="12" rx="2" fill="#1f2b3a"/><path d="'+c+'" stroke="#1f2b3a" stroke-width="3.5" fill="none" stroke-linecap="round"/>';}
+function floorTiles(c){return '<g stroke="'+c+'" stroke-width="2"><path d="M0 462H400M0 535H400M95 400L70 600M200 400V600M305 400L330 600"/></g>';}
+
+/* ---------- scenes ---------- */
+var S1 = ''+
+'<rect width="400" height="400" fill="#dde6ee"/><rect y="384" width="400" height="16" fill="#c2ced9"/><rect y="400" width="400" height="200" fill="#a9b3bd"/>'+floorTiles("#9aa4ae")+
+'<rect x="18" y="28" width="92" height="82" rx="4" fill="#bfe3ff" class="o"/><path d="M64 28V110M18 69H110" class="o"/><path d="M28 100l24-24M42 106l32-32" stroke="#fff" stroke-width="4" opacity=".75"/>'+
+'<rect x="132" y="58" width="46" height="42" rx="6" fill="#1f9d55" class="o"/><path d="M155 66v26M142 79h26" stroke="#fff" stroke-width="8"/>'+
+'<g transform="translate(0 -24)"><rect x="122" y="148" width="136" height="112" rx="4" fill="#d9b27c" class="o"/>'+pegdots()+
+'<rect x="141" y="172" width="8" height="64" rx="3" fill="#8a5a33" class="o2"/><rect x="129" y="162" width="32" height="13" rx="3" fill="#6b7785" class="o2"/>'+
+'<rect x="178" y="176" width="9" height="62" rx="3" fill="#9aa3ab" class="o2"/><circle cx="182.5" cy="172" r="9" fill="#9aa3ab" class="o2"/><circle cx="182.5" cy="170" r="4" fill="#d9b27c"/>'+
+'<rect x="210" y="166" width="13" height="30" rx="4" fill="#e5484d" class="o2"/><rect x="214.5" y="196" width="4" height="40" fill="#6b7785"/>'+
+'<rect x="236" y="166" width="10" height="74" rx="3" fill="#2f6db5" class="o2"/></g>'+
+'<path d="M300 156V360" stroke="#7b8794" stroke-width="6"/>'+
+'<rect x="272" y="40" width="70" height="116" rx="4" fill="#c9d1d9" class="o"/><rect x="280" y="48" width="54" height="100" fill="#3a4654"/>'+breakers()+
+'<polygon points="342,42 390,56 390,148 342,156" fill="#d7dde3" class="o"/><polygon points="366,82 382,110 350,110" fill="#ffd23f" class="o2"/><path d="M368 88l-6 11h6l-4 8 9-12h-6l4-7z" fill="#1f2b3a"/>'+
+'<rect x="291" y="358" width="20" height="22" rx="3" fill="#fff" class="o2"/><circle cx="297" cy="369" r="2" fill="#1f2b3a"/><circle cx="305" cy="369" r="2" fill="#1f2b3a"/>'+
+'<rect x="30" y="252" width="44" height="44" rx="4" fill="#e23b3b" class="o2"/><rect x="46" y="264" width="12" height="24" rx="4" fill="#fff"/><path d="M52 264v-5h9" stroke="#fff" stroke-width="3" fill="none"/>'+
+'<path d="M53 312v-8h13" class="o" fill="none"/><rect x="47" y="300" width="12" height="8" fill="#1f2b3a"/><rect x="39" y="312" width="28" height="70" rx="11" fill="#e23b3b" class="o"/>'+
+'<rect x="10" y="395" width="96" height="50" fill="#c99a5b" class="o"/><path d="M10 412h96" stroke="#a87b40" stroke-width="3"/>'+
+'<rect x="18" y="344" width="80" height="52" fill="#d4a86a" class="o"/><path d="M58 344v52" stroke="#e8c995" stroke-width="7"/>'+
+'<rect x="122" y="316" width="10" height="122" fill="#5d6b78" class="o2"/><rect x="286" y="316" width="10" height="122" fill="#5d6b78" class="o2"/>'+
+'<rect x="214" y="320" width="66" height="104" fill="#4f7fb8" class="o"/><path d="M214 354h66M214 388h66" class="o2"/><path d="M240 337h14M240 371h14M240 405h14" stroke="#1f2b3a" stroke-width="4" stroke-linecap="round"/>'+
+'<rect x="108" y="300" width="200" height="17" rx="3" fill="#8a5a33" class="o"/>'+
+'<rect x="150" y="292" width="64" height="9" rx="2" fill="#5d6b78" class="o2"/><rect x="162" y="259" width="40" height="35" rx="10" fill="#2f6db5" class="o"/><path d="M162 277h-6M202 277h6" class="o"/>'+
+'<circle cx="146" cy="277" r="17" fill="#9aa3ab" class="o"/><circle cx="146" cy="277" r="5" fill="#5d6b78"/><circle cx="219" cy="277" r="17" fill="#9aa3ab" class="o"/><circle cx="219" cy="277" r="5" fill="#5d6b78"/>'+
+'<g stroke="#ff8a00" stroke-width="3" stroke-linecap="round"><path d="M236 271l18-11M238 281l20 2M234 290l14 12M231 262l10-16"/></g><g fill="#ffb400"><circle cx="258" cy="256" r="2.5"/><circle cx="263" cy="285" r="2.5"/><circle cx="252" cy="306" r="2.5"/></g>'+
+'<rect x="314" y="292" width="78" height="8" rx="2" fill="#6b7785" class="o2"/>'+
+'<g transform="rotate(-3 333 446)"><rect x="327" y="214" width="13" height="20" rx="3" fill="#6b7785" class="o2"/><rect x="318" y="232" width="31" height="214" rx="14" fill="#b3262d" class="o"/><path d="M321 256h25" stroke="#7a1a1f" stroke-width="6"/></g>'+
+'<g transform="rotate(-9 370 446)"><rect x="364" y="222" width="13" height="20" rx="3" fill="#6b7785" class="o2"/><rect x="355" y="240" width="31" height="206" rx="14" fill="#2f6db5" class="o"/><path d="M358 264h25" stroke="#1e4f8c" stroke-width="6"/></g>'+
+'<path d="M318 300q-6 22 4 36q7 11-3 24" stroke="#4b5563" stroke-width="4" fill="none" stroke-dasharray="6 3"/>'+
+'<path d="M330 470h50l-6 92h-38z" fill="#5d6b78" class="o"/><rect x="324" y="462" width="62" height="10" rx="3" fill="#4b5563" class="o2"/>'+
+'<path d="M301 378C304 420 300 440 262 452S200 470 170 495S110 535 92 556" stroke="#1f2b3a" stroke-width="9" fill="none" stroke-linecap="round"/>'+
+'<path d="M301 378C304 420 300 440 262 452S200 470 170 495S110 535 92 556" stroke="#ff8a00" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+'<g transform="rotate(-20 75 565)"><rect x="52" y="552" width="46" height="22" rx="8" fill="#ffb400" class="o"/><rect x="40" y="559" width="14" height="8" fill="#6b7785" class="o2"/><rect x="74" y="572" width="14" height="22" rx="4" fill="#1f2b3a"/></g>';
+
+var S2 = ''+
+'<rect width="400" height="400" fill="#efe5d6"/><rect y="384" width="400" height="16" fill="#dccfba"/><rect y="400" width="400" height="200" fill="#c2b59f"/>'+
+'<path d="M0 424H400" stroke="#f2c230" stroke-width="6" stroke-dasharray="24 14"/>'+
+'<rect x="14" y="50" width="11" height="392" fill="#e0702b" class="o2"/><rect x="166" y="50" width="11" height="392" fill="#e0702b" class="o2"/>'+
+'<rect x="28" y="142" width="136" height="8" fill="#b98a4e" class="o2"/><rect x="28" y="242" width="136" height="8" fill="#b98a4e" class="o2"/><rect x="28" y="342" width="136" height="8" fill="#b98a4e" class="o2"/>'+
+'<rect x="14" y="150" width="163" height="10" fill="#2f6db5" class="o2"/><rect x="14" y="250" width="163" height="10" fill="#2f6db5" class="o2"/><rect x="14" y="350" width="163" height="10" fill="#2f6db5" class="o2"/>'+
+'<rect x="32" y="296" width="62" height="46" fill="#c99a5b" class="o2"/><rect x="98" y="304" width="62" height="38" fill="#d4a86a" class="o2"/>'+
+'<rect x="32" y="200" width="128" height="42" fill="#c99a5b" class="o2"/><path d="M96 200v42" stroke="#e8c995" stroke-width="7"/>'+
+'<rect x="34" y="104" width="70" height="38" fill="#d4a86a" class="o2"/><rect x="82" y="66" width="74" height="38" fill="#c99a5b" class="o2"/>'+
+'<g transform="rotate(16 170 46)"><rect x="128" y="28" width="78" height="38" fill="#d4a86a" class="o2"/><path d="M167 28v38" stroke="#e8c995" stroke-width="6"/></g>'+
+'<path d="M214 26q8-6 14 2M218 40q8-4 12 4" stroke="#1f2b3a" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+'<rect x="38" y="430" width="120" height="12" fill="#b98a4e" class="o2"/><rect x="44" y="384" width="108" height="46" fill="#d4a86a" class="o2"/>'+
+'<rect x="214" y="200" width="90" height="186" fill="#d6ddd8" class="o"/><rect x="222" y="208" width="74" height="178" fill="#9fb3a6" class="o2"/><rect x="228" y="292" width="62" height="8" rx="3" fill="#6b7785" class="o2"/>'+
+'<rect x="219" y="164" width="80" height="30" rx="4" fill="#1f9d55" class="o2"/><path d="M232 179h22m-7-7l7 7-7 7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="262" y="170" width="14" height="18" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="286" cy="174" r="3" fill="#fff"/><path d="M286 178l-3 9 5 0M284 181l6 2" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round"/>'+
+'<rect x="206" y="428" width="106" height="12" fill="#b98a4e" class="o2"/><rect x="210" y="384" width="98" height="44" fill="#c99a5b" class="o"/><rect x="216" y="340" width="86" height="44" fill="#d4a86a" class="o"/><path d="M259 340v44" stroke="#e8c995" stroke-width="7"/>'+
+'<rect x="314" y="416" width="80" height="10" fill="#b98a4e" class="o2"/><rect x="314" y="430" width="80" height="10" fill="#b98a4e" class="o2"/><path d="M322 426v4M354 426v4M386 426v4" class="o2"/>'+
+'<path d="M328 416L350 158M372 416L392 158" stroke="#1f2b3a" stroke-width="9" stroke-linecap="round"/><path d="M328 416L350 158M372 416L392 158" stroke="#9aa3ab" stroke-width="5" stroke-linecap="round"/>'+
+rungs(328,416,350,158,372,416,392,158,9)+
+'<rect x="8" y="486" width="76" height="16" rx="3" fill="#f2c230" class="o"/><rect x="18" y="408" width="56" height="80" rx="6" fill="#2f6db5" class="o"/><path d="M18 434h56M18 462h56" stroke="#1e4f8c" stroke-width="4"/>'+
+'<ellipse cx="112" cy="550" rx="62" ry="17" fill="#3a3532"/><ellipse cx="96" cy="545" rx="18" ry="4" fill="#7a6f66"/><ellipse cx="140" cy="556" rx="9" ry="3" fill="#7a6f66"/><circle cx="182" cy="561" r="5" fill="#3a3532"/><circle cx="56" cy="542" r="4" fill="#3a3532"/>'+
+'<g transform="translate(80 120) scale(.8)">'+
+'<rect x="214" y="400" width="9" height="168" fill="#4b5563" class="o2"/><rect x="226" y="400" width="9" height="168" fill="#4b5563" class="o2"/>'+
+'<rect x="204" y="444" width="34" height="36" rx="3" fill="#374151" class="o2"/><rect x="106" y="470" width="102" height="12" rx="2" fill="#374151" class="o2"/>'+
+'<path d="M262 486L272 398H338L342 486" stroke="#1f2b3a" stroke-width="6" fill="none" stroke-linejoin="round"/>'+
+'<path d="M238 486H352V470H372Q392 470 392 492V566H238Z" fill="#f2b705" class="o"/><rect x="300" y="452" width="26" height="34" rx="6" fill="#1f2b3a"/>'+
+'<path d="M270 486l12-26" class="o"/><ellipse cx="284" cy="458" rx="12" ry="4" fill="none" class="o"/>'+
+'<circle cx="266" cy="568" r="22" fill="#1f2b3a"/><circle cx="266" cy="568" r="8" fill="#9aa3ab"/><circle cx="360" cy="570" r="20" fill="#1f2b3a"/><circle cx="360" cy="570" r="7" fill="#9aa3ab"/></g>';
+
+var S3 = ''+
+'<rect width="400" height="400" fill="#e2e9e4"/><rect y="384" width="400" height="16" fill="#cbd7cf"/><rect y="400" width="400" height="200" fill="#97a69d"/>'+floorTiles("#8a998f")+
+'<path d="M338 0v26" class="o2"/><path d="M322 26h32l10 18h-52z" fill="#3a4654" class="o2"/><ellipse cx="338" cy="47" rx="22" ry="5" fill="#ffe08a"/>'+
+'<rect x="12" y="136" width="12" height="304" fill="#5d6b78" class="o2"/><rect x="232" y="136" width="12" height="304" fill="#5d6b78" class="o2"/>'+
+'<g stroke="#ffb400" stroke-width="6" stroke-linecap="round"><path d="M0 64H140M0 88H140M10 64V112M50 64V112M90 64V112M136 64V112"/></g><rect x="0" y="102" width="140" height="10" fill="#ffb400"/>'+
+'<rect x="0" y="112" width="256" height="16" fill="#8b98a5" class="o"/><rect x="0" y="128" width="256" height="9" fill="#5d6b78" class="o2"/>'+
+'<rect x="188" y="82" width="40" height="30" fill="#c99a5b" class="o2"/><path d="M208 82v30" stroke="#e8c995" stroke-width="5"/>'+
+'<circle cx="330" cy="150" r="25" fill="#1e5fbf" class="o2"/><path d="M318 157v-8a12 12 0 0 1 24 0v8" stroke="#fff" stroke-width="4" fill="none"/><rect x="313" y="152" width="9" height="14" rx="3" fill="#fff"/><rect x="338" y="152" width="9" height="14" rx="3" fill="#fff"/>'+
+'<rect x="150" y="232" width="242" height="204" rx="8" fill="#cfd6dc" class="o"/><rect x="160" y="436" width="20" height="8" fill="#5d6b78"/><rect x="362" y="436" width="20" height="8" fill="#5d6b78"/>'+
+'<path d="M152 420H390" stroke="#ffb400" stroke-width="8"/><path d="M168 416l8 8M196 416l8 8M224 416l8 8M252 416l8 8M280 416l8 8M308 416l8 8M336 416l8 8M364 416l8 8" stroke="#1f2b3a" stroke-width="4"/>'+
+'<rect x="162" y="250" width="78" height="104" rx="6" fill="#eef1f4" class="o2"/><rect x="171" y="259" width="60" height="22" rx="3" fill="#1f2b3a"/><path d="M177 270h30" stroke="#3ddc97" stroke-width="3"/>'+
+'<circle cx="182" cy="300" r="9" fill="#22a06b" class="o2"/><circle cx="182" cy="327" r="9" fill="#9aa3ab" class="o2"/>'+
+'<circle cx="214" cy="318" r="16" fill="#ffd23f" class="o2"/><circle cx="214" cy="318" r="10" fill="#e5484d" class="o2"/>'+
+'<path d="M207 298Q223 291 241 300L239 345Q229 351 223 343Q215 351 209 343Z" fill="#6f8fbf" class="o2"/><path d="M215 304l2 34M229 303l-1 36" stroke="#56749f" stroke-width="2"/>'+
+'<rect x="268" y="268" width="88" height="114" rx="4" fill="#2b3542" class="o2"/>'+
+'<rect x="278" y="288" width="68" height="82" rx="30" fill="none" stroke="#9aa3ab" stroke-width="4" stroke-dasharray="5 3"/>'+
+gear(298,306,15,10,"#c9d1d9")+gear(330,352,12,8,"#c9d1d9")+
+'<polygon points="356,268 394,280 394,372 356,382" fill="#d9dfe4" class="o"/><polygon points="375,304 389,328 361,328" fill="#ffd23f" class="o2"/><path d="M375 311v9" stroke="#1f2b3a" stroke-width="3" stroke-linecap="round"/><circle cx="375" cy="324" r="1.8" fill="#1f2b3a"/>'+
+jerry(31,461,false)+jerry(89,461,true)+
+'<path d="M400 470C380 476 372 500 344 509" stroke="#1f2b3a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+'<rect x="248" y="500" width="96" height="20" rx="5" fill="#f4f4f4" class="o2"/>'+
+plug(266,510,"M266 501C262 486 250 478 238 472")+plug(286,510,"M286 501C290 484 300 470 316 462")+plug(306,510,"M306 501C306 488 296 478 288 470")+plug(326,510,"M326 501C330 488 340 482 352 478")+
+'<path d="M252 550C232 548 236 520 256 512" stroke="#1f2b3a" stroke-width="5" fill="none" stroke-linecap="round"/>'+
+'<rect x="168" y="540" width="84" height="20" rx="5" fill="#f4f4f4" class="o2"/>'+
+plug(184,550,"M184 541C176 528 166 522 150 520")+plug(204,550,"M204 559C206 572 196 582 180 588")+plug(224,550,"M224 559C230 574 246 580 262 586")+
+'<path d="M262 494q4-6 0-12t0-12M286 492q4-6 0-12t0-12M310 494q4-6 0-12t0-12" stroke="#ff8a00" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".9"/>';
+
+var SCENES = [
+ {name:"Officina", svg:S1,
+  hazards:[
+   {id:"mola", s:"Mola senza schermo", t:"Mola senza schermo", d:"Schegge e scintille arrivano dritte agli occhi. Schermo paraschegge montato e occhiali, sempre.", c:[182,277], rr:46, z:[[182,277,50]]},
+   {id:"bombole", s:"Bombole libere", t:"Bombole non fissate", d:"Se una bombola cade si può rompere la valvola. Vanno sempre legate con catena o staffa.", c:[352,330], rr:56, z:[[350,320,56],[352,412,38]]},
+   {id:"quadro", s:"Quadro aperto", t:"Quadro elettrico aperto", d:"Parti in tensione a portata di mano. Il quadro resta chiuso e lo apre solo chi è autorizzato.", c:[326,98], rr:58, z:[[322,98,58]]},
+   {id:"estintore", s:"Estintore coperto", t:"Estintore coperto", d:"In emergenza non c'è tempo per spostare scatoloni. Gli estintori devono restare visibili e raggiungibili.", c:[56,368], rr:52, z:[[56,368,54],[52,274,28]]},
+   {id:"cavo", s:"Prolunga a terra", t:"Prolunga nel passaggio", d:"Ci si inciampa e il cavo si rovina. I cavi si fanno passare lontano dalle zone di transito.", c:[190,488], rr:44, z:[[262,452,32],[205,482,36],[140,515,36],[86,560,34]]}
+  ],
+  safe:[{t:"Cassetta di primo soccorso", d:"Visibile e segnalata: questa è a posto.", z:[[155,79,30]]}]
+ },
+ {name:"Magazzino", svg:S2,
+  hazards:[
+   {id:"scaffale", s:"Carico instabile", t:"Scaffale caricato male", d:"Il collo in cima sporge e può cadere. Carichi stabili, mai oltre il bordo, i più pesanti in basso.", c:[150,82], rr:56, z:[[148,84,58]]},
+   {id:"uscita", s:"Uscita bloccata", t:"Uscita di emergenza bloccata", d:"Le vie di fuga devono restare sempre libere: un bancale lì davanti può costare minuti preziosi.", c:[259,340], rr:58, z:[[259,350,58],[259,250,42],[259,180,26]]},
+   {id:"scala", s:"Scala su bancale", t:"Scala sopra un bancale", d:"Una scala va appoggiata su una base piana e stabile. Mai su bancali o rialzi improvvisati.", c:[358,370], rr:52, z:[[356,414,40],[364,310,38],[376,220,30]]},
+   {id:"olio", s:"Olio a terra", t:"Macchia d'olio a terra", d:"Scivolare è uno degli infortuni più frequenti. Si pulisce subito e, intanto, si segnala.", c:[112,550], rr:52, z:[[112,550,54]]},
+   {id:"muletto", s:"Forche alzate", t:"Carrello con le forche alzate", d:"A carrello fermo le forche vanno appoggiate a terra: alzate sono un rischio di urto e di schiacciamento.", c:[214,500], rr:44, z:[[206,501,44],[257,488,28],[330,540,52]]}
+  ],
+  safe:[{t:"Fusto su vasca di contenimento", d:"Se perde, il liquido resta nella vasca: questo è a posto.", z:[[46,448,40]]}]
+ },
+ {name:"Produzione", svg:S3,
+  hazards:[
+   {id:"soppalco", s:"Senza parapetto", t:"Soppalco senza parapetto", d:"Dal bordo aperto di un soppalco si cade dall'alto. Parapetto e fermapiede su tutto il perimetro.", c:[196,100], rr:54, z:[[198,100,58]]},
+   {id:"carter", s:"Carter aperto", t:"Carter aperto", d:"Ingranaggi e catene in movimento a portata di mano. Il carter si chiude sempre, anche «solo per un attimo».", c:[314,326], rr:56, z:[[312,326,56],[376,326,30]]},
+   {id:"emergenza", s:"Emergenza coperta", t:"Pulsante di emergenza coperto", d:"L'arresto di emergenza deve essere visibile e raggiungibile in un attimo. Niente stracci o giacche sopra.", c:[220,320], rr:36, z:[[220,320,36]]},
+   {id:"tanica", s:"Senza etichetta", t:"Tanica senza etichetta", d:"Senza etichetta nessuno sa cosa contiene né come proteggersi. Ogni contenitore va etichettato.", c:[53,492], rr:40, z:[[53,492,38]]},
+   {id:"ciabatte", s:"Ciabatte in cascata", t:"Ciabatte collegate in cascata", d:"Prese multiple una dentro l'altra si surriscaldano: rischio incendio. Una presa adeguata per ogni utenza.", c:[260,530], rr:60, z:[[296,508,42],[210,550,40],[255,530,30],[362,488,22]]}
+  ],
+  safe:[{t:"Tanica etichettata", d:"Si sa cosa contiene e come maneggiarla: questa è a posto.", z:[[111,492,32]]},
+        {t:"Cartello di obbligo", d:"Indica i DPI da usare in quella zona: è a posto.", z:[[330,150,30]]}]
+ }
+];
+
+var PROFILES = [
+ {min:14, e:"🦅", t:"Occhio di falco", d:"Vedi anche quello che gli altri non notano più. In reparto, una persona così fa la differenza."},
+ {min:10, e:"👀", t:"Buon osservatore", d:"Hai l'occhio allenato. Qualcosa ti è sfuggito: capita con le cose che vediamo tutti i giorni."},
+ {min:6,  e:"😅", t:"L'abitudine ti frega", d:"Tanti pericoli diventano invisibili perché ci passiamo accanto ogni giorno. Riprova con occhi nuovi."},
+ {min:0,  e:"🔍", t:"Occhi nuovi cercasi", d:"Nessun problema: si gioca proprio per allenare lo sguardo. La seconda volta va meglio."}
+];
+
+/* ---------- state ---------- */
+var st = null;
+function getBest(){try{return +(localStorage.getItem("cacciaRischioBest")||0);}catch(e){return 0;}}
+function setBest(v){try{localStorage.setItem("cacciaRischioBest",String(v));}catch(e){}}
+
+function show(id){
+  var ss=document.querySelectorAll(".screen");
+  for(var i=0;i<ss.length;i++){ss[i].classList.toggle("active",ss[i].id===id);}
+}
+function el(tag,attrs){var e=document.createElementNS(NS,tag);for(var k in attrs){e.setAttribute(k,attrs[k]);}return e;}
+
+function initStart(){
+  var b=getBest();
+  $("#best0").textContent = b ? ("Il tuo record: "+fmt(b)+" punti") : "";
+  show("start");
+}
+
+function startGame(){
+  st={scene:0, score:0, res:[], foundIds:{}, nFound:0, timeLeft:SCENE_TIME, last:0, running:false, raf:0};
+  showScene(0);
+}
+
+function hint(){
+  $("#foot").innerHTML='<div class="toast hint" id="toast"><b>Tocca i pericoli che vedi 👆</b><span>Ogni tocco a vuoto costa 3 secondi.</span></div>';
+}
+
+function showScene(i){
+  st.scene=i; st.foundIds={}; st.nFound=0; st.timeLeft=SCENE_TIME; st.lbls=[];
+  var sc=SCENES[i];
+  var svg=$("#scene");
+  svg.innerHTML = sc.svg + '<g id="marks"></g><g id="fx"></g>';
+  $("#sceneLabel").textContent = "Reparto "+(i+1)+"/"+SCENES.length+" · "+sc.name;
+  hint();
+  show("game");
+  updateHud();
+  st.running=true; st.last=performance.now();
+  cancelAnimationFrame(st.raf);
+  st.raf=requestAnimationFrame(loop);
+}
+
+function loop(now){
+  if(!st||!st.running) return;
+  var dt=Math.min(0.25,(now-st.last)/1000); st.last=now;
+  st.timeLeft-=dt;
+  if(st.timeLeft<=0){st.timeLeft=0; updateHud(); endScene(false); return;}
+  updateHud();
+  st.raf=requestAnimationFrame(loop);
+}
+
+function updateHud(){
+  var f=$("#barFill"), p=Math.max(0,st.timeLeft)/SCENE_TIME;
+  f.style.width=(p*100).toFixed(1)+"%";
+  f.className = st.timeLeft<8 ? "low" : (st.timeLeft<15 ? "mid" : "");
+  $("#timeLabel").textContent = "⏱ "+Math.ceil(Math.max(0,st.timeLeft))+" s";
+  $("#foundLabel").textContent = "Trovati "+st.nFound+"/5";
+  $("#scoreLabel").textContent = fmt(st.score)+" punti";
+}
+
+function toSvg(e){
+  var svg=$("#scene"), pt=svg.createSVGPoint();
+  pt.x=e.clientX; pt.y=e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+function onTap(e){
+  if(!st||!st.running) return;
+  var p=toSvg(e), sc=SCENES[st.scene], best=null;
+  sc.hazards.forEach(function(h){h.z.forEach(function(z){var d=Math.hypot(p.x-z[0],p.y-z[1])/z[2]; if(d<=1&&(!best||d<best.d)) best={d:d,h:h,type:"hz"};});});
+  (sc.safe||[]).forEach(function(s){s.z.forEach(function(z){var d=Math.hypot(p.x-z[0],p.y-z[1])/z[2]; if(d<=1&&(!best||d<best.d)) best={d:d,h:s,type:"safe"};});});
+  if(best&&best.type==="hz"){
+    if(st.foundIds[best.h.id]) return;
+    found(best.h);
+  } else {
+    miss(p, best?best.h:null);
+  }
+}
+
+function found(h){
+  st.foundIds[h.id]=true; st.nFound++; st.score+=100;
+  mark(h,true);
+  toast(h.t, h.d, "ok");
+  try{navigator.vibrate&&navigator.vibrate(25);}catch(e){}
+  updateHud();
+  if(st.nFound===SCENES[st.scene].hazards.length) endScene(true);
+}
+
+function miss(p, safe){
+  st.timeLeft-=PENALTY;
+  var g=el("g",{"class":"miss"});
+  g.innerHTML='<path d="M'+(p.x-9)+' '+(p.y-9)+'l18 18M'+(p.x+9)+' '+(p.y-9)+'l-18 18" stroke="#e5484d" stroke-width="5" stroke-linecap="round"/><text x="'+p.x+'" y="'+(p.y-16)+'" text-anchor="middle" class="minus">-3 s</text>';
+  $("#fx").appendChild(g);
+  setTimeout(function(){if(g.parentNode) g.parentNode.removeChild(g);},950);
+  var hud=$("#hud"); hud.classList.remove("shake"); void hud.offsetWidth; hud.classList.add("shake");
+  if(safe) toast(safe.t, safe.d+" (−3 s)", "info");
+  try{navigator.vibrate&&navigator.vibrate([15,40,15]);}catch(e){}
+  updateHud();
+}
+
+function toast(title,desc,kind){
+  var t=$("#toast"); if(!t) return;
+  t.className="toast "+kind;
+  t.innerHTML="<b>"+title+"</b><span>"+desc+"</span>";
+  void t.offsetWidth; t.classList.add("pop");
+}
+
+function mark(h,ok){
+  var cx=h.c[0], cy=h.c[1], r=h.rr, g=el("g",{"class":ok?"mk ok":"mk ko"});
+  if(ok){
+    var bx=cx+r*0.72, by=cy-r*0.72;
+    g.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="rgba(34,160,107,.16)" stroke="#22a06b" stroke-width="5"/>'+
+      '<circle cx="'+bx+'" cy="'+by+'" r="13" fill="#22a06b" stroke="#fff" stroke-width="2.5"/>'+
+      '<path d="M'+(bx-6)+' '+by+'l4 4.5 8-9" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  } else {
+    g.innerHTML='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="rgba(229,72,77,.2)" stroke="#e5484d" stroke-width="5.5" stroke-dasharray="10 5"/>';
+  }
+  $("#marks").appendChild(g);
+  if(!ok) label(h);
+}
+
+function label(h){
+  var m=$("#marks");
+  if(!st.lbls) st.lbls=[];
+  var t=el("text",{x:h.c[0],y:h.c[1],"text-anchor":"middle","class":"lbl"}); t.textContent=h.s||h.t;
+  m.appendChild(t);
+  var w=t.getBBox().width;
+  var x=Math.min(394-w/2-8, Math.max(6+w/2+8, h.c[0]));
+  var cands=[h.c[1]+h.rr+16, h.c[1]-h.rr-8, h.c[1]+5, h.c[1]+h.rr+44, h.c[1]-h.rr-36];
+  var chosen=null, bb=null;
+  for(var k=0;k<cands.length;k++){
+    var y=cands[k]; if(y<20||y>592) continue;
+    t.setAttribute("x",x); t.setAttribute("y",y);
+    var b=t.getBBox(), box={x:b.x-8,y:b.y-4,w:b.width+16,h:b.height+8}, hit=false;
+    for(var j=0;j<st.lbls.length;j++){var o=st.lbls[j]; if(box.x<o.x+o.w&&box.x+box.w>o.x&&box.y<o.y+o.h&&box.y+box.h>o.y){hit=true;break;}}
+    if(!hit){chosen=y; bb=box; break;}
+  }
+  if(chosen===null){t.setAttribute("y",h.c[1]+5); var b2=t.getBBox(); bb={x:b2.x-8,y:b2.y-4,w:b2.width+16,h:b2.height+8};}
+  st.lbls.push(bb);
+  var bg=el("rect",{x:bb.x,y:bb.y,width:bb.w,height:bb.h,rx:9,"class":"lblbg"});
+  m.insertBefore(bg,t);
+}
+
+function endScene(all){
+  st.running=false; cancelAnimationFrame(st.raf);
+  var sc=SCENES[st.scene], bonus=0;
+  if(all){bonus=Math.ceil(st.timeLeft)*10; st.score+=bonus;}
+  sc.hazards.forEach(function(h){
+    var ok=!!st.foundIds[h.id];
+    st.res.push({s:st.scene,h:h,ok:ok});
+    if(!ok) mark(h,false);
+  });
+  var last=(st.scene===SCENES.length-1);
+  $("#foot").innerHTML='<div class="panel"><div class="ptitle">'+(all?"Reparto sicuro! 🎉":"Tempo scaduto ⏱️")+'</div>'+
+    '<div class="ptext">'+(all?('Hai trovato tutti e 5 i pericoli. Bonus tempo: <b>+'+bonus+' punti</b>.'):('Ne hai trovati <b>'+st.nFound+' su 5</b>. Quelli in rosso ti sono sfuggiti.'))+'</div>'+
+    '<button class="btn" id="nextBtn">'+(last?"Vedi il risultato →":"Prossimo reparto →")+'</button></div>';
+  $("#nextBtn").onclick=function(){ if(last) showEnd(); else showScene(st.scene+1); };
+  updateHud();
+}
+
+function showEnd(){
+  var tot=0; st.res.forEach(function(r){if(r.ok) tot++;});
+  var prof=PROFILES.filter(function(p){return tot>=p.min;})[0];
+  var best=getBest(), isRec=st.score>best; if(isRec){setBest(st.score); best=st.score;}
+  var h='<div class="emoji">'+prof.e+'</div><div class="kick">IL TUO PROFILO</div><h2>'+prof.t+'</h2><p class="desc">'+prof.d+'</p>'+
+    '<div class="stats"><div><b>'+tot+'/15</b><span>pericoli trovati</span></div><div><b>'+fmt(st.score)+'</b><span>punti</span></div></div>'+
+    '<div class="rec">'+(isRec?"Nuovo record personale! 🏆":("Il tuo record: "+fmt(best)+" punti"))+'</div>'+
+    '<div class="btns"><button class="btn y" id="shareBtn">Sfida un collega</button><button class="btn ghost" id="againBtn">Rigioca</button></div>'+
+    '<div class="list">';
+  SCENES.forEach(function(sc,i){
+    h+='<h3>'+sc.name+'</h3>';
+    st.res.filter(function(r){return r.s===i;}).forEach(function(r){
+      h+='<div class="it '+(r.ok?"y":"n")+'"><i>'+(r.ok?"✓":"✗")+'</i><div><b>'+r.h.t+'</b>'+r.h.d+'</div></div>';
+    });
+  });
+  h+='</div><p class="moral">Il pericolo più insidioso è quello a cui ci siamo abituati.<br>Domani, in reparto, guardati intorno con questi occhi. 👀</p>'+
+     '<a class="more" href="'+HUB_URL+'">🎮 Altri giochi della sicurezza →</a>'+
+     '<div class="brand">MASIAM · SICUREZZA SEMPLICE PER LE PMI</div>';
+  var end=$("#end"); end.innerHTML=h; end.scrollTop=0;
+  show("end");
+  $("#againBtn").onclick=startGame;
+  $("#shareBtn").onclick=function(){share(tot,prof);};
+}
+
+function share(tot,prof){
+  var text="Ho trovato "+tot+" pericoli su 15 a «Caccia al rischio»: sono «"+prof.t+"» "+prof.e+". Tu quanti ne trovi?";
+  var btn=$("#shareBtn");
+  var data={title:"Caccia al rischio",text:text};
+  if(GAME_URL) data.url=GAME_URL;
+  if(navigator.share){
+    navigator.share(data).catch(function(){});
+    return;
+  }
+  var full=text+(GAME_URL?" "+GAME_URL:"");
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(full).then(function(){btn.textContent="Testo copiato ✓ Incollalo a un collega";},function(){btn.textContent=full;});
+  } else { btn.textContent=full; }
+}
+
+$("#startBtn").onclick=startGame;
+$("#scene").addEventListener("pointerdown",onTap);
+document.addEventListener("visibilitychange",function(){
+  if(!st||!st.running) return;
+  if(document.hidden){cancelAnimationFrame(st.raf);} else {st.last=performance.now(); st.raf=requestAnimationFrame(loop);}
+});
+window.__caccia={SCENES:SCENES,state:function(){return st;}};
+initStart();
+})();
+</script>
+</body>
+</html>
